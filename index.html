@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Inventario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+  <section id="pantalla-inicio" class="pantalla activa">
+    <div class="card-principal">
+      <h1>Sistema de Inventario de Productos</h1>
+
+      <div class="botones-superiores">
+        <button onclick="abrirAgregar()">+ Agregar Producto</button>
+        <button onclick="abrirReporte()">Reporte por Fecha</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pantalla-agregar" class="pantalla">
+    <div class="card-formulario">
+      <h2>Agregar Productos</h2>
+
+      <label>Nombre del Producto</label>
+      <input type="text" id="nombre">
+
+      <label>Precio</label>
+      <input type="number" id="precio">
+
+      <label>Stock</label>
+      <input type="number" id="stock">
+
+      <label>Categoría</label>
+      <select id="categoria">
+        <option value="">Seleccione una Categoría</option>
+        <option value="Granos">Granos</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Lácteos">Lácteos</option>
+        <option value="Limpieza">Limpieza</option>
+      </select>
+
+      <div class="botones-form">
+        <button onclick="guardarProducto()">Guardar</button>
+        <button onclick="volverInicio()">Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-editar" class="pantalla">
+    <div class="card-formulario">
+      <h2>Editar Productos</h2>
+
+      <input type="hidden" id="editar-id">
+
+      <label>Nombre del Producto</label>
+      <input type="text" id="editar-nombre">
+
+      <label>Precio</label>
+      <input type="number" id="editar-precio">
+
+      <label>Stock</label>
+      <input type="number" id="editar-stock">
+
+      <label>Categoría</label>
+      <select id="editar-categoria">
+        <option value="Granos">Granos</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Lácteos">Lácteos</option>
+        <option value="Limpieza">Limpieza</option>
+      </select>
+
+      <div class="botones-form">
+        <button onclick="actualizarProducto()">Editar</button>
+        <button onclick="volverInicio()">Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-reporte" class="pantalla">
+    <div class="card-reporte">
+      <h2>Reporte de Productos</h2>
+
+      <div class="filtros-reporte">
+        <div>
+          <label>Desde</label>
+          <input type="date" id="fecha-desde">
+        </div>
+
+        <div>
+          <label>Hasta</label>
+          <input type="date" id="fecha-hasta">
+        </div>
+
+        <button onclick="buscarReporte()">Buscar</button>
+        <button onclick="volverInicio()">Volver</button>
+      </div>
+
+      <button class="btn-exportar" onclick="exportarCSV()">Exportar CSV</button>
+
+      <table class="tabla-reporte">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-reporte"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
